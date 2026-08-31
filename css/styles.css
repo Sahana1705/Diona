@@ -1,0 +1,512 @@
+/* Reset & Base Styles */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #e5e9f0;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #000000;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+}
+
+/* Control Bar / Top Toolbar for Interactive App */
+.toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: #1e293b;
+    color: #ffffff;
+    padding: 12px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.toolbar-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.toolbar-title span {
+    background: #005a9c;
+    color: white;
+    font-size: 0.75rem;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-weight: 700;
+}
+
+.toolbar-controls {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.tab-btn {
+    background: #334155;
+    color: #cbd5e1;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.tab-btn:hover {
+    background: #475569;
+    color: #ffffff;
+}
+
+.tab-btn.active {
+    background: #005a9c;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.action-btn {
+    background: #059669;
+    color: #ffffff;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 0.2s;
+}
+
+.action-btn:hover {
+    background: #10b981;
+}
+
+.action-btn.secondary {
+    background: #4b5563;
+}
+
+.action-btn.secondary:hover {
+    background: #6b7280;
+}
+
+/* Document Container & Page Setup */
+.app-container {
+    max-width: 1200px;
+    margin: 24px auto;
+    display: flex;
+    gap: 24px;
+    padding: 0 16px;
+}
+
+.editor-sidebar {
+    width: 340px;
+    flex-shrink: 0;
+    background: #ffffff;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    height: calc(100vh - 100px);
+    position: sticky;
+    top: 76px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.editor-sidebar h3 {
+    font-size: 1rem;
+    color: #1e293b;
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 8px;
+}
+
+.json-textarea {
+    width: 100%;
+    flex-grow: 1;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.8rem;
+    padding: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    resize: none;
+    background: #f8fafc;
+    color: #0f172a;
+}
+
+.json-textarea:focus {
+    outline: 2px solid #005a9c;
+}
+
+.document-view {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+}
+
+/* PDF Page Canvas Setup (Letter Size) */
+.page {
+    width: 8.5in;
+    min-height: 11in;
+    height: 11in;
+    background: #ffffff;
+    padding: 0.4in 0.5in 0.4in 0.5in;
+    position: relative;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    font-size: 12.5px;
+    line-height: 1.35;
+    color: #000;
+}
+
+.page-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Document Header Alignment */
+.doc-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 8px;
+}
+
+.logo-address-group {
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+}
+
+.wcb-logo-container {
+    width: 185px;
+}
+
+.wcb-logo-container svg {
+    width: 100%;
+    height: auto;
+}
+
+.wcb-address {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 11px;
+    line-height: 1.3;
+    color: #000000;
+}
+
+.header-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+}
+
+.doc-title {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 18px;
+    font-weight: 400;
+    color: #000000;
+    text-align: right;
+    letter-spacing: -0.2px;
+}
+
+.claim-boxes {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.claim-no-box {
+    border: 1.5px solid #000000;
+    padding: 4px 10px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 13.5px;
+    font-weight: 400;
+    background: #ffffff;
+}
+
+.wp-badge-box {
+    border: 1.5px solid #000000;
+    padding: 4px 8px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 13.5px;
+    font-weight: 400;
+    background: #ffffff;
+}
+
+/* Worker Intro Subtitle Line */
+.worker-intro-line {
+    font-family: Georgia, "Times New Roman", Times, serif;
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+.dynamic-blue-text {
+    color: #1a4373;
+    font-family: Georgia, "Times New Roman", Times, serif;
+    font-weight: 400;
+}
+
+/* Section Headings */
+.section-title {
+    font-family: Georgia, "Times New Roman", Times, serif;
+    font-size: 16px;
+    font-weight: 400;
+    margin-top: 4px;
+    margin-bottom: 2px;
+    color: #000000;
+}
+
+/* Bordered Container Boxes */
+.bordered-box {
+    border: 1px solid #000000;
+    padding: 8px 10px;
+    background: #ffffff;
+    margin-bottom: 2px;
+}
+
+.bordered-box .box-label {
+    font-family: Georgia, "Times New Roman", Times, serif;
+    font-size: 12px;
+    color: #000000;
+    margin-bottom: 6px;
+}
+
+/* Checkbox Row / Grid */
+.checkbox-options-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    align-items: flex-start;
+}
+
+.checkbox-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    font-family: Georgia, "Times New Roman", Times, serif;
+    font-size: 12.5px;
+    line-height: 1.25;
+}
+
+/* Custom Styled Checkbox matching PDF */
+.custom-checkbox {
+    width: 13px;
+    height: 13px;
+    border: 1px solid #000000;
+    background: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.custom-checkbox.checked::after {
+    content: '';
+    width: 7px;
+    height: 4px;
+    border-left: 2px solid #000000;
+    border-bottom: 2px solid #000000;
+    transform: rotate(-45deg) translate(1px, -1px);
+}
+
+/* Inline Underline Fill Fields */
+.inline-fill-field {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: bottom;
+    margin: 0 4px;
+}
+
+.inline-fill-field .fill-value {
+    border-bottom: 1px solid #000000;
+    width: 100%;
+    text-align: center;
+    padding: 0 8px 1px 8px;
+    font-family: Georgia, "Times New Roman", Times, serif;
+    font-size: 13px;
+    color: #1a4373;
+    min-height: 18px;
+}
+
+.inline-fill-field .fill-sublabel {
+    font-family: Georgia, "Times New Roman", Times, serif;
+    font-size: 9.5px;
+    color: #000000;
+    margin-top: 1px;
+}
+
+/* Blank text area box */
+.text-area-box {
+    border: 1px solid #000000;
+    min-height: 80px;
+    padding: 8px 10px;
+    font-family: Georgia, "Times New Roman", Times, serif;
+    font-size: 13px;
+    color: #1a4373;
+}
+
+.text-area-box.large {
+    min-height: 130px;
+}
+
+.text-area-box .box-header-title {
+    font-family: Georgia, "Times New Roman", Times, serif;
+    font-size: 12.5px;
+    color: #000000;
+    margin-bottom: 4px;
+}
+
+/* Pain Scale Grid (1-10) */
+.pain-scale-container {
+    margin: 8px 0 12px 0;
+}
+
+.pain-scale-text {
+    font-family: Georgia, "Times New Roman", Times, serif;
+    font-size: 12.5px;
+    margin-bottom: 8px;
+}
+
+.pain-scale-numbers {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-left: 360px; /* Aligns with PDF positioning */
+}
+
+.pain-scale-row {
+    display: flex;
+    gap: 20px;
+}
+
+.pain-scale-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: Georgia, "Times New Roman", Times, serif;
+    font-size: 12px;
+    width: 45px;
+}
+
+/* Tables for Expense Request */
+.expense-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 4px;
+    margin-bottom: 12px;
+}
+
+.expense-table th {
+    border: 1px solid #000000;
+    padding: 5px 6px;
+    font-family: Georgia, "Times New Roman", Times, serif;
+    font-size: 11px;
+    font-weight: 400;
+    text-align: left;
+    vertical-align: top;
+    background: #ffffff;
+    line-height: 1.2;
+}
+
+.expense-table td {
+    border: 1px solid #000000;
+    padding: 6px 6px;
+    font-family: Georgia, "Times New Roman", Times, serif;
+    font-size: 11px;
+    color: #1a4373;
+    vertical-align: top;
+}
+
+.table-notice-text {
+    font-family: Georgia, "Times New Roman", Times, serif;
+    font-size: 11.5px;
+    margin-bottom: 4px;
+    line-height: 1.3;
+}
+
+/* Legal Certification / Disclaimer Paragraphs */
+.legal-declaration {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    margin-bottom: 16px;
+    font-family: Georgia, "Times New Roman", Times, serif;
+    font-size: 12.5px;
+    line-height: 1.35;
+}
+
+.privacy-link {
+    color: #005a9c;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+/* Document Page Footer */
+.doc-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 11px;
+    color: #000000;
+    padding-top: 10px;
+}
+
+.footer-right {
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+/* Printable Rules (@media print) */
+@media print {
+    body {
+        background: #ffffff !important;
+    }
+    .toolbar, .editor-sidebar {
+        display: none !important;
+    }
+    .app-container {
+        margin: 0 !important;
+        padding: 0 !important;
+        max-width: none !important;
+        display: block !important;
+    }
+    .document-view {
+        gap: 0 !important;
+    }
+    .page {
+        box-shadow: none !important;
+        margin: 0 !important;
+        width: 100% !important;
+        height: 100vh !important;
+        page-break-after: always !important;
+        break-after: page !important;
+        padding: 0.4in 0.5in !important;
+    }
+    @page {
+        size: letter;
+        margin: 0;
+    }
+}
